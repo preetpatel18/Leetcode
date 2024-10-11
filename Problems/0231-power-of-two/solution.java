@@ -3,7 +3,6 @@ class Solution {
         if(n<=0){
             return false;
         }
-        boolean b = false;
         int i;
         for(i = 1;i <= n; i*=2){
             if(i == n){
