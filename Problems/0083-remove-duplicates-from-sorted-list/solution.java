@@ -10,9 +10,7 @@
  */
 class Solution {
     public ListNode deleteDuplicates(ListNode head) {
-        try{
-            int n = head.val;
-        }catch(Exception e){
+        if(head == null){
             return null;
         }
         ArrayList<Integer> result = new ArrayList<>();
