@@ -1,0 +1,40 @@
+class Solution {
+    public int[] findDiagonalOrder(int[][] mat) {
+        int m = mat.length;
+        int n = mat[0].length;
+        int[] res = new int[m * n];
+
+        int i = 0, j = 0, idx = 0;
+        boolean up = true; // direction flag
+        
+        while (idx < m * n) {
+            res[idx++] = mat[i][j];
+
+            if (up) {
+                if (j == n - 1) { // right 
+                    i++;
+                    up = false;
+                } else if (i == 0) { // top 
+                    j++;
+                    up = false;
+                } else {
+                    i--;
+                    j++;
+                }
+            } else {
+                if (i == m - 1) { // bottom 
+                    j++;
+                    up = true;
+                } else if (j == 0) { // left 
+                    i++;
+                    up = true;
+                } else {
+                    i++;
+                    j--;
+                }
+            }
+        }
+        return res;
+    }
+}
+
