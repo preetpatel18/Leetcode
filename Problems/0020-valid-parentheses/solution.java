@@ -1,20 +1,21 @@
 class Solution {
     public boolean isValid(String s) {
-         Deque<Character> stack = new ArrayDeque<>();
-
-        for (int i = 0; i < s.length(); i++) {
-            char c = s.charAt(i);
-            if (c == '(') {
-                stack.push(')');
-            } else if (c == '{') {
-                stack.push('}');
-            } else if (c == '[') {
-                stack.push(']');
-            } else if (stack.isEmpty() || stack.pop() != c) {
+        if(s.length() <= 1){
+            return false;
+        }
+        Stack<Character> stk = new Stack();
+        char[] c = s.toCharArray();
+        for(int i = 0; i < c.length; i++){
+            if ( c[i] == '{'){
+                stk.push('}');
+            }else if( c[i] == '('){
+                stk.push(')');
+            }else if( c[i] == '[') {
+                stk.push(']');
+            }else if (stk.isEmpty() || stk.pop() != c[i]){
                 return false;
             }
         }
-        
-        return stack.isEmpty();
+        return stk.empty();
     }
 }
