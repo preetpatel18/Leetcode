@@ -1,15 +1,9 @@
 class Solution {
     public void reverseString(char[] s) {
-        String ch = "";
-        for(int i = s.length-1;i>=0;i--){
-            ch+=""+s[i];
-        }
-        System.out.println(ch);
-        char[] temp = ch.toCharArray();
-        int index = 0;
-        for(char i:temp){
-            s[index] = i;
-            index++;
+        for(int i = 0 ; i < s.length/2; i ++) {
+            char temp = s[i];
+            s[i] = s[s.length-i-1];
+            s[s.length-i-1] = temp;
         }
     }
 }
