@@ -1,13 +1,16 @@
 class Solution {
     public int search(int[] nums, int target) {
-        int lo = 0;
-        int hi = nums.length;
-        while(lo < hi){
-            int mid = lo + (hi - lo)/2;
-            int cmp = nums[mid] - target;
-            if (cmp == 0) return mid;
-            if (cmp < 0) lo = mid+1;
-            else hi = mid;
+        int left = 0; 
+        int right = nums.length;
+        while(right > left ){
+            int mid = left + (right - left) / 2;
+            if(nums[mid] > target) {
+                right = mid;
+            } else if (nums[mid] < target) {
+                left = mid + 1;
+            } else {
+                return mid;
+            }
         }
         return -1;
     }
