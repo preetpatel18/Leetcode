@@ -1,21 +1,17 @@
 class Solution {
     public boolean isValid(String s) {
-        if(s.length() <= 1){
-            return false;
-        }
-        Stack<Character> stk = new Stack();
-        char[] c = s.toCharArray();
-        for(int i = 0; i < c.length; i++){
-            if ( c[i] == '{'){
-                stk.push('}');
-            }else if( c[i] == '('){
+        Stack<Character> stk = new Stack<>();
+        for(char c: s.toCharArray()){
+            if(c == '('){
                 stk.push(')');
-            }else if( c[i] == '[') {
+            }else if(c == '{') {
+                stk.push('}');
+            }else if(c == '[') {
                 stk.push(']');
-            }else if (stk.isEmpty() || stk.pop() != c[i]){
+            }else if(stk.isEmpty() || stk.pop() != c){
                 return false;
             }
         }
-        return stk.empty();
+        return stk.isEmpty();
     }
 }
