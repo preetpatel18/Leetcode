@@ -9,27 +9,28 @@
  * }
  */
 class Solution {
+    void recur(ListNode cur, ListNode l1, ListNode l2){
+        if(l1 == null && l2 != null) {
+            cur.next = l2;
+            return;
+        }else if(l1 != null && l2 == null) {
+            cur.next = l1;
+            return;
+        }else if(l1 == null && l2 == null) {
+            return;
+        }
+
+        if(l1.val > l2.val){
+            cur.next = new ListNode(l2.val);
+            recur(cur.next, l1, l2.next);
+        }else {
+            cur.next = new ListNode(l1.val);
+            recur(cur.next, l1.next, l2);
+        }
+    }
     public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
-        ListNode dummy = new ListNode(-1);
-        ListNode current = dummy;
-
-        while (list1 != null && list2 != null) {
-            if (list1.val <= list2.val) {
-                current.next = list1;
-                list1 = list1.next;
-            } else {
-                current.next = list2;
-                list2 = list2.next;
-            }
-            current = current.next;
-        }
-
-        if (list1 != null) {
-            current.next = list1;
-        } else {
-            current.next = list2;
-        }
-
-        return dummy.next;
+        ListNode res = new ListNode(-1);
+        recur(res, list1, list2);
+        return res.next;
     }
 }
